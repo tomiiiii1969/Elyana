@@ -6,6 +6,8 @@
 <title>El rincón de Elyana</title>
 <meta name="claude:search" content="Un diario privado con forma de menú de DVD. Empieza con el logo que rebota, se entra con una palabra secreta y aparece un menú con vista previa: capítulos con una página y una carta de audio por día del 21 de diciembre al 4 de enero, un crucigrama interactivo, un archivo de poemas y un álbum de fotos. Notas adhesivas, acuarela, lápiz y confeti en los días especiales.">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@500;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
@@ -162,6 +164,7 @@
   .head { display: flex; align-items: end; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin: 6px 0 28px; }
   .head h2 { margin: 0; font: 400 clamp(52px, 8vw, 92px)/.9 var(--serif); letter-spacing: -.02em; }
   .head h2 em { font-style: italic; }
+  .head h2.h-cruci { font-size: clamp(40px, 5.6vw, 68px); max-width: 15ch; text-wrap: balance; }
   .head .mano { font-size: 30px; color: var(--grafito); }
   .screen h2:focus { outline: none; }
   .vacio { font-size: 34px; color: var(--grafito); padding: 20px 4px; }
@@ -409,7 +412,7 @@
 <!-- CROSSWORD -->
 <section class="screen" id="s-cruci" aria-labelledby="h-cruci">
   <div class="wrap">
-    <div class="head"><h2 id="h-cruci">¿Te salió <em>todo</em>?</h2><div class="cuenta" id="cuenta" aria-live="polite"></div></div>
+    <div class="head"><h2 id="h-cruci" class="h-cruci">Consulta a <em>Tomás</em> para obtener pistas</h2><div class="cuenta" id="cuenta" aria-live="polite"></div></div>
     <div class="cw">
       <div>
         <div class="board-note nota cinta"><div class="board-scroll"><div class="board" id="board" role="grid" aria-label="Crucigrama"></div></div></div>
@@ -772,7 +775,7 @@
     const MENU = [
       { go: last ? "capitulo-" + last : "capitulos", t: "Ver la carta de hoy", s: last ? short(last) : "21 dic", color: "salmon", pv: "env", chip: "Reproducir", pt: last ? long(last) : "Se abre el 21 de diciembre", pn: last ? "capítulo " + last + " de " + DAYS : "capítulo 1" },
       { go: "capitulos", t: "Capítulos", s: "21 dic — 4 ene", color: "amar", pv: "cards", chip: "Escenas", pt: DAYS + " capítulos", pn: openCount() + " abiertos" },
-      { go: "crucigrama", t: "Crucigrama", s: WORDS.length + " palabras", color: "cielo", pv: "grid", chip: "Juego", pt: "¿Te salió todo?", pn: "5 horizontales, 6 verticales" },
+      { go: "crucigrama", t: "Crucigrama", s: WORDS.length + " palabras", color: "cielo", pv: "grid", chip: "Juego", pt: "El crucigrama", pn: "consulta a Tomás para obtener pistas" },
       { grp: "extras" },
       { go: "poemas", t: "Poemas", s: poems ? String(poems) : "pronto", color: "lila", pv: "mic", chip: "Extras", pt: poems ? poems + (poems === 1 ? " poema" : " poemas") : "Poemas", pn: poems ? "el archivo" : "pronto" },
       { go: "fotos", t: "Fotos", s: photos ? String(photos) : "pronto", color: "papel", pv: "cam", chip: "Extras", pt: photos ? photos + " fotos" : "Fotos", pn: photos ? "el álbum" : "pronto" }
