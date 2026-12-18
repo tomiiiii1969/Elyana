@@ -282,8 +282,8 @@
 
   /* DVD screensaver, also the intro */
   .saver { position: fixed; inset: 0; z-index: 60; background: var(--tinta); overflow: hidden; }
-  .saver .logo { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 12px; color: var(--sc, var(--amar)); font: 400 56px/1 var(--serif); font-style: italic; white-space: nowrap; will-change: transform; }
-  .saver .logo .disc { width: 50px; height: 50px; }
+  .saver .logo { position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 12px; color: var(--sc, var(--amar)); font: 400 clamp(28px, 6vw, 56px)/1 var(--serif); font-style: italic; white-space: nowrap; will-change: transform; }
+  .saver .logo .disc { width: 1em; height: 1em; flex: none; }
   .saver p { position: absolute; bottom: 18px; width: 100%; text-align: center; color: color-mix(in srgb, var(--papel) 60%, transparent); font-size: 28px; margin: 0; }
 
   .proto { position: fixed; left: 12px; bottom: 12px; z-index: 45; max-width: calc(100vw - 24px); padding: 7px 12px; border-radius: 8px; font: 700 13px/1.3 var(--sans); background: var(--tinta); color: var(--papel); }
@@ -454,7 +454,7 @@
 </div>
 
 <div class="saver" id="saver" role="button" tabindex="0" aria-label="Empezar">
-  <div class="logo" id="saver-logo"><span class="disc"></span><span>Elyana</span></div>
+  <div class="logo" id="saver-logo"><span class="disc"></span><span>Feliz Navidad, Elyana</span></div>
   <p class="mano" id="saver-hint">toca la pantalla o presiona una tecla</p>
 </div>
 
