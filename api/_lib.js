@@ -4,9 +4,9 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 export const CONFIG = {
-  start: "2026-12-21",            // capítulo 1
-  days: 15,                        // capítulo 15 = 4 de enero
-  giftChapter: 3,                  // 23 de diciembre
+  start: "2026-12-20",            // capítulo 1
+  days: 16,                        // capítulo 16 = 4 de enero
+  giftChapter: 4,                  // 23 de diciembre
   giftAnswers: ["saintgermain", "stgermain"],
   tz: process.env.UNLOCK_TZ || "America/Mexico_City"
 };
@@ -87,7 +87,7 @@ export const todayStr = () => new Intl.DateTimeFormat("en-CA", { timeZone: CONFI
 const contentPath = () => "data/contenido-" + crypto.createHash("sha256").update("contenido:" + SECRET).digest("hex").slice(0, 32) + ".json";
 
 export function emptyContent() {
-  return { letters: {}, poems: [], photos: [], gift: { text: "", file: null } };
+  return { start: CONFIG.start, letters: {}, poems: [], photos: [], gift: { text: "", file: null } };
 }
 
 export async function readContent() {
@@ -135,8 +135,10 @@ const file = f => (f && url(f.url) ? { url: url(f.url), name: str(f.name, 200), 
 export function sanitize(c) {
   c = c && typeof c === "object" ? c : {};
   const out = emptyContent();
+  // Content saved before 20 Dec was added counted chapter 1 as 21 Dec: move those chapters one place up.
+  const shift = c.letters && !c.start ? 1 : 0;
   for (let n = 1; n <= CONFIG.days; n++) {
-    const l = c.letters && c.letters[n];
+    const l = c.letters && c.letters[n - shift];
     if (l) out.letters[n] = { audio: file(l.audio), text: str(l.text, 6000) };
   }
   out.poems = (Array.isArray(c.poems) ? c.poems : []).slice(0, 300).map(p => ({

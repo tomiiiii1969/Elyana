@@ -99,7 +99,7 @@
     <div class="photos" id="photos"></div>
 
     <h2>Regalo del 23</h2>
-    <p>Se abre en el capítulo 3 cuando escribe Saint-Germain. Puede ser un texto, una imagen, un audio o un video.</p>
+    <p>Se abre en el capítulo 4 (23 de diciembre) cuando escribe Saint-Germain. Puede ser un texto, una imagen, un audio o un video.</p>
     <div class="row nota" style="grid-template-columns:1fr">
       <div class="media" id="gift-media"></div>
       <textarea id="gift-text" placeholder="Texto del regalo"></textarea>
@@ -111,7 +111,7 @@
 <script type="module">
   const $ = (s, r = document) => r.querySelector(s);
   const esc = s => String(s ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
-  const SPECIAL = { 3: "Cumpleaños", 5: "Navidad", 11: "Año nuevo" };
+  const SPECIAL = { 4: "Cumpleaños", 6: "Navidad", 12: "Año nuevo" };
   const MONTHS = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
   const longDate = iso => { const [y, m, d] = iso.split("-").map(Number); return d + " de " + MONTHS[m - 1]; };
   let STATE = null, MODE = "blob", DATES = [], TODAY = "", dirty = false;
