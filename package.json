@@ -1,0 +1,16 @@
+{
+  "name": "elyana",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "bundle:admin": "esbuild scripts/blob-client-entry.js --bundle --format=esm --minify --outfile=public/admin/blob-client.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "2.9.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

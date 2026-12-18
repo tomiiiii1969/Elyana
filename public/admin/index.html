@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel · El rincón de Elyana</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@500;700;800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">
+<style>
+  /* The admin's desk: same paper, notes and colors as the site, laid out as a plain work list. */
+  :root {
+    --papel: #FAF6F1; --tinta: #0D1114; --grafito: #2E2B36; --rojo: #E2543B; --lima: #C3D73A;
+    --salmon: #FF8A73; --amar: #F7C531; --lila: #B9A7F2; --cielo: #9CC3F0; --ok: #2F7D32;
+    --serif: "Instrument Serif", Georgia, serif; --sans: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif; --mano: "Nanum Pen Script", cursive;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  body { margin: 0; background: var(--cielo); color: var(--tinta); font: 500 16px/1.45 var(--sans); }
+  button, input, textarea { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 24px max(16px, 4vw) 120px; }
+  h1 { font: 400 clamp(44px, 7vw, 72px)/.95 var(--serif); margin: 10px 0 6px; letter-spacing: -.02em; }
+  h1 em { font-style: italic; }
+  h2 { font: 400 40px/1 var(--serif); margin: 48px 0 16px; }
+  .mano { font-family: var(--mano); font-size: 26px; line-height: 1; color: var(--grafito); }
+  .nota { background: var(--c, var(--papel)); border: 2.5px solid var(--tinta); border-radius: 5px; box-shadow: 5px 5px 0 var(--tinta); }
+  .btn { min-height: 44px; padding: 0 18px; border-radius: 999px; border: 2.5px solid var(--tinta); background: var(--tinta); color: var(--papel); font: 800 14px/1 var(--sans); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+  .btn.sec { background: var(--papel); color: var(--tinta); }
+  .btn.mini { min-height: 34px; padding: 0 12px; font-size: 13px; }
+  .btn:disabled { opacity: .5; cursor: default; }
+  label.btn input[type=file] { position: absolute; left: -9999px; }
+  input[type=text], input[type=password], textarea { width: 100%; border: 2px solid var(--tinta); border-radius: 4px; background: #fff; padding: 8px 10px; }
+  textarea { min-height: 70px; resize: vertical; }
+  .login { max-width: 420px; margin: 12vh auto 0; padding: 26px; display: grid; gap: 14px; }
+  .bar { position: sticky; top: 0; z-index: 5; background: var(--cielo); display: flex; gap: 12px; align-items: center; flex-wrap: wrap; padding: 12px max(16px, 4vw); border-bottom: 2.5px solid var(--tinta); }
+  .bar .sp { flex: 1; }
+  #status { font: 700 14px/1.3 var(--sans); }
+  #status.err { color: var(--rojo); }
+  .info { padding: 14px 16px; margin-top: 14px; --c: var(--amar); font-weight: 700; }
+  .rows { display: grid; gap: 14px; }
+  .row { padding: 14px 16px; display: grid; grid-template-columns: 150px 1fr; gap: 14px 18px; align-items: start; }
+  .row.special { --c: #FFE7A6; }
+  .row .when b { display: block; font: 400 28px/1 var(--serif); }
+  .row .when span { font: 700 13px/1.3 var(--sans); }
+  .tag { display: inline-block; margin-top: 6px; font: 800 11px/1 var(--sans); letter-spacing: .06em; text-transform: uppercase; background: var(--tinta); color: var(--papel); padding: 5px 8px; border-radius: 99px; }
+  .tag.hoy { background: var(--rojo); }
+  .tag.open { background: var(--ok); }
+  .media { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+  .media audio { height: 36px; max-width: 100%; }
+  .file-name { font-size: 13px; color: var(--grafito); word-break: break-all; }
+  .prog { height: 6px; background: rgba(13,17,20,.15); border-radius: 3px; overflow: hidden; width: 160px; }
+  .prog i { display: block; height: 100%; width: 0; background: var(--tinta); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; }
+  .photo { padding: 10px; display: grid; gap: 8px; --c: #fff; }
+  .photo img { width: 100%; aspect-ratio: 1; object-fit: cover; border: 2px solid var(--tinta); }
+  .empty { font-family: var(--mano); font-size: 26px; color: var(--grafito); }
+  .save-float { position: fixed; right: 18px; bottom: 18px; z-index: 6; }
+  @media (max-width: 700px) { .row { grid-template-columns: 1fr; } .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<form class="login nota" id="login" autocomplete="on">
+  <h1>El <em>panel</em></h1>
+  <label for="pass">Contraseña de admin</label>
+  <input id="pass" type="password" autocomplete="current-password" required>
+  <button class="btn" type="submit">Entrar</button>
+  <div id="login-msg" role="status" aria-live="polite"></div>
+</form>
+
+<div id="app" hidden>
+  <div class="bar">
+    <b style="font:400 26px/1 var(--serif)">El rincón de <em>Elyana</em> · panel</b>
+    <span class="sp"></span>
+    <span id="status" role="status" aria-live="polite"></span>
+    <a class="btn sec mini" href="/?vista=todo" target="_blank" rel="noopener">Ver el sitio con todo abierto</a>
+    <a class="btn sec mini" href="/" target="_blank" rel="noopener">Ver como ella</a>
+  </div>
+  <div class="wrap">
+    <p class="mano" id="today"></p>
+    <div class="info nota" id="local-note" hidden>Modo local: los archivos se guardan en la carpeta .data de esta computadora. En Vercel se guardan en Blob.</div>
+
+    <h2>Capítulos</h2>
+    <p>Sube el audio del día. Se guarda al terminar de subir. El texto es opcional y se ve debajo del título del capítulo.</p>
+    <div class="rows" id="letters"></div>
+
+    <h2>Poemas</h2>
+    <div class="rows" id="poems"></div>
+    <p><button class="btn sec" id="add-poem" type="button">+ Agregar poema</button></p>
+
+    <h2>Fotos</h2>
+    <p><label class="btn sec">+ Subir fotos<input type="file" id="add-photos" accept="image/*" multiple></label></p>
+    <div class="photos" id="photos"></div>
+
+    <h2>Regalo del 23</h2>
+    <p>Se abre en el capítulo 3 cuando escribe Saint-Germain. Puede ser un texto, una imagen, un audio o un video.</p>
+    <div class="row nota" style="grid-template-columns:1fr">
+      <div class="media" id="gift-media"></div>
+      <textarea id="gift-text" placeholder="Texto del regalo"></textarea>
+    </div>
+  </div>
+  <div class="save-float"><button class="btn" id="save" type="button">Guardar cambios</button></div>
+</div>
+
+<script type="module">
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+  const SPECIAL = { 3: "Cumpleaños", 5: "Navidad", 11: "Año nuevo" };
+  const MONTHS = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  const longDate = iso => { const [y, m, d] = iso.split("-").map(Number); return d + " de " + MONTHS[m - 1]; };
+  let STATE = null, MODE = "blob", DATES = [], TODAY = "", dirty = false;
+
+  const status = (t, err) => { const s = $("#status"); s.textContent = t; s.className = err ? "err" : ""; };
+  async function call(path, opts = {}) {
+    const r = await fetch(path, { credentials: "same-origin", headers: { "Content-Type": "application/json" }, ...opts });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw Object.assign(new Error(j.error || ("Error " + r.status)), { status: r.status });
+    return j;
+  }
+
+  /* login */
+  async function load() {
+    const j = await call("/api/admin/content");
+    STATE = j.content; MODE = j.mode; DATES = j.dates; TODAY = j.today;
+    $("#login").hidden = true; $("#app").hidden = false;
+    $("#local-note").hidden = MODE !== "local";
+    $("#today").textContent = "hoy es " + longDate(TODAY);
+    render();
+  }
+  $("#login").addEventListener("submit", async e => {
+    e.preventDefault();
+    $("#login-msg").textContent = "";
+    try { await call("/api/admin/login", { method: "POST", body: JSON.stringify({ password: $("#pass").value }) }); await load(); }
+    catch (err) { $("#login-msg").textContent = err.status === 401 ? "Esa no es la contraseña." : err.message; }
+  });
+  load().catch(() => {});
+
+  /* uploads: straight to Vercel Blob, or to the local dev server */
+  let blobUpload = null;
+  async function uploadFile(file, folder, onProgress) {
+    const clean = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+    if (MODE === "local") {
+      const r = await fetch("/api/admin/upload?name=" + encodeURIComponent(clean), { method: "POST", credentials: "same-origin", body: file });
+      const j = await r.json(); if (!r.ok) throw new Error(j.error || "No se pudo subir");
+      onProgress && onProgress(100);
+      return { url: j.url, name: file.name, type: file.type };
+    }
+    if (!blobUpload) blobUpload = (await import("./blob-client.js")).upload;
+    const res = await blobUpload(folder + "/" + clean, file, {
+      access: "public", handleUploadUrl: "/api/admin/upload", multipart: file.size > 8 * 1024 * 1024,
+      onUploadProgress: p => onProgress && onProgress(p.percentage)
+    });
+    return { url: res.url, name: file.name, type: file.type || res.contentType };
+  }
+  function uploader(label, accept, folder, done) {
+    const wrap = document.createElement("span");
+    wrap.style.display = "inline-flex"; wrap.style.gap = "10px"; wrap.style.alignItems = "center";
+    wrap.innerHTML = '<label class="btn sec mini">' + label + '<input type="file" accept="' + accept + '"></label><span class="prog" hidden><i></i></span>';
+    const input = wrap.querySelector("input"), bar = wrap.querySelector(".prog"), fill = bar.querySelector("i");
+    input.addEventListener("change", async () => {
+      const f = input.files[0]; if (!f) return;
+      bar.hidden = false; fill.style.width = "2%"; status("Subiendo " + f.name + "…");
+      try { const meta = await uploadFile(f, folder, p => { fill.style.width = p + "%"; }); await done(meta); }
+      catch (err) { status("No se pudo subir: " + err.message, true); }
+      finally { bar.hidden = true; input.value = ""; }
+    });
+    return wrap;
+  }
+  const mediaPreview = f => !f ? '<span class="file-name">sin archivo</span>'
+    : /^image\//.test(f.type) ? '<img src="' + esc(f.url) + '" alt="" style="max-height:90px;border:2px solid var(--tinta)">'
+    : /^video\//.test(f.type) ? '<video src="' + esc(f.url) + '" controls style="max-height:120px"></video>'
+    : '<audio src="' + esc(f.url) + '" controls preload="none"></audio><span class="file-name">' + esc(f.name) + '</span>';
+
+  /* render */
+  function render() {
+    // chapters
+    const L = $("#letters"); L.innerHTML = "";
+    DATES.forEach((iso, i) => {
+      const n = i + 1, l = STATE.letters[n] || (STATE.letters[n] = { audio: null, text: "" });
+      const isToday = iso === TODAY, open = iso <= TODAY;
+      const row = document.createElement("div");
+      row.className = "row nota" + (SPECIAL[n] ? " special" : "");
+      row.innerHTML = '<div class="when"><b>' + longDate(iso) + '</b><span>Capítulo ' + n + '</span><br>' +
+        (SPECIAL[n] ? '<span class="tag">' + SPECIAL[n] + '</span> ' : '') + (isToday ? '<span class="tag hoy">hoy</span>' : open ? '<span class="tag open">abierto</span>' : '') + '</div>' +
+        '<div><div class="media">' + mediaPreview(l.audio) + '</div><textarea placeholder="Texto (opcional)"></textarea></div>';
+      const media = row.querySelector(".media");
+      media.appendChild(uploader(l.audio ? "Cambiar audio" : "Subir audio", "audio/*", "audio/capitulo-" + n, async meta => { l.audio = meta; await save("Audio del capítulo " + n + " guardado."); render(); }));
+      if (l.audio) { const x = document.createElement("button"); x.className = "btn sec mini"; x.type = "button"; x.textContent = "Quitar"; x.onclick = async () => { if (confirmRemove()) { l.audio = null; await save("Audio quitado."); render(); } }; media.appendChild(x); }
+      const ta = row.querySelector("textarea"); ta.value = l.text || ""; ta.oninput = () => { l.text = ta.value; markDirty(); };
+      L.appendChild(row);
+    });
+    // poems
+    const P = $("#poems"); P.innerHTML = STATE.poems.length ? "" : '<p class="empty">todavía no hay poemas</p>';
+    STATE.poems.forEach((p, i) => {
+      const row = document.createElement("div");
+      row.className = "row nota"; row.style.gridTemplateColumns = "1fr";
+      row.innerHTML = '<div class="grid2"><input type="text" placeholder="Título" data-f="title"><input type="text" placeholder="Fecha o nota, p. ej. dictado el 3 de diciembre" data-f="date"></div>' +
+        '<div class="media">' + mediaPreview(p.audio) + '</div><textarea placeholder="Texto del poema" data-f="text"></textarea>';
+      row.querySelectorAll("[data-f]").forEach(el => { el.value = p[el.dataset.f] || ""; el.oninput = () => { p[el.dataset.f] = el.value; markDirty(); }; });
+      const media = row.querySelector(".media");
+      media.appendChild(uploader(p.audio ? "Cambiar audio" : "Subir audio", "audio/*", "poemas", async meta => { p.audio = meta; await save("Audio del poema guardado."); render(); }));
+      const del = document.createElement("button"); del.className = "btn sec mini"; del.type = "button"; del.textContent = "Borrar poema";
+      del.onclick = async () => { if (confirmRemove()) { STATE.poems.splice(i, 1); await save("Poema borrado."); render(); } };
+      media.appendChild(del);
+      P.appendChild(row);
+    });
+    // photos
+    const F = $("#photos"); F.innerHTML = STATE.photos.length ? "" : '<p class="empty">todavía no hay fotos</p>';
+    STATE.photos.forEach((ph, i) => {
+      const card = document.createElement("div");
+      card.className = "photo nota";
+      card.innerHTML = '<img src="' + esc(ph.url) + '" alt=""><input type="text" placeholder="Pie de foto"><button class="btn sec mini" type="button">Borrar</button>';
+      const inp = card.querySelector("input"); inp.value = ph.caption || ""; inp.oninput = () => { ph.caption = inp.value; markDirty(); };
+      card.querySelector("button").onclick = async () => { if (confirmRemove()) { STATE.photos.splice(i, 1); await save("Foto borrada."); render(); } };
+      F.appendChild(card);
+    });
+    // gift
+    const G = $("#gift-media"); G.innerHTML = mediaPreview(STATE.gift.file);
+    G.appendChild(uploader(STATE.gift.file ? "Cambiar archivo" : "Subir archivo", "image/*,audio/*,video/*", "regalo", async meta => { STATE.gift.file = meta; await save("Archivo del regalo guardado."); render(); }));
+    if (STATE.gift.file) { const x = document.createElement("button"); x.className = "btn sec mini"; x.type = "button"; x.textContent = "Quitar"; x.onclick = async () => { if (confirmRemove()) { STATE.gift.file = null; await save("Archivo quitado."); render(); } }; G.appendChild(x); }
+    const gt = $("#gift-text"); gt.value = STATE.gift.text || ""; gt.oninput = () => { STATE.gift.text = gt.value; markDirty(); };
+  }
+  const confirmRemove = () => window.confirm("¿Seguro?");
+  function markDirty() { dirty = true; status("Hay cambios sin guardar."); }
+  async function save(okText) {
+    status("Guardando…");
+    try { const j = await call("/api/admin/content", { method: "POST", body: JSON.stringify({ content: STATE }) }); STATE = j.content; dirty = false; status(okText || "Guardado."); }
+    catch (err) { status("No se pudo guardar: " + err.message, true); throw err; }
+  }
+  $("#save").addEventListener("click", () => save("Guardado.").then(render).catch(() => {}));
+  $("#add-poem").addEventListener("click", () => { STATE.poems.unshift({ title: "", date: "", text: "", audio: null }); render(); markDirty(); });
+  $("#add-photos").addEventListener("change", async e => {
+    const files = [...e.target.files]; e.target.value = "";
+    for (const f of files) {
+      status("Subiendo " + f.name + "…");
+      try { const meta = await uploadFile(f, "fotos"); STATE.photos.push({ url: meta.url, caption: "" }); }
+      catch (err) { status("No se pudo subir " + f.name + ": " + err.message, true); }
+    }
+    await save(files.length + (files.length === 1 ? " foto guardada." : " fotos guardadas.")).catch(() => {});
+    render();
+  });
+  addEventListener("beforeunload", e => { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+</script>
+</body>
+</html>
