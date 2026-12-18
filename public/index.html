@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El rincón de Elyana</title>
-<meta name="claude:search" content="Un diario privado con forma de menú de DVD. Empieza con el logo que rebota, se entra con una palabra secreta y aparece un menú con vista previa: capítulos con una página y una carta de audio por día del 21 de diciembre al 4 de enero, un crucigrama interactivo, un archivo de poemas y un álbum de fotos. Notas adhesivas, acuarela, lápiz y confeti en los días especiales.">
+<meta name="claude:search" content="Un diario privado con forma de menú de DVD. Empieza con el logo que rebota, se entra con una palabra secreta y aparece un menú con vista previa: capítulos con una página y una carta de audio por día del 20 de diciembre al 4 de enero, un crucigrama interactivo, un archivo de poemas y un álbum de fotos. Notas adhesivas, acuarela, lápiz y confeti en los días especiales.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -365,7 +365,7 @@
     </div>
     <div class="case" aria-hidden="true">
       <div class="disc spin"></div>
-      <div class="sleeve nota cinta"><b>Edición única · 1 disco</b><span class="mano">21 dic — 4 ene<br>15 capítulos</span></div>
+      <div class="sleeve nota cinta"><b>Edición única · 1 disco</b><span class="mano">20 dic — 4 ene<br>16 capítulos</span></div>
       <svg class="doodles" viewBox="0 0 460 460" id="case-doodles"></svg>
     </div>
   </div>
@@ -400,7 +400,7 @@
 <!-- CHAPTER SELECTION -->
 <section class="screen" id="s-capitulos" aria-labelledby="h-capitulos">
   <div class="wrap">
-    <div class="head"><h2 id="h-capitulos">Capítulos</h2><span class="mano">21 de diciembre — 4 de enero</span></div>
+    <div class="head"><h2 id="h-capitulos">Capítulos</h2><span class="mano">20 de diciembre — 4 de enero</span></div>
     <ol class="chaps" id="chaps" aria-label="Capítulos"></ol>
     <div id="chap-note" class="mano" role="status" aria-live="polite"></div>
   </div>
@@ -468,13 +468,13 @@
   /* ================= fixed content ================= */
   const C = { papel: "#FAF6F1", tinta: "#0D1114", grafito: "#2E2B36", rojo: "#E2543B", lima: "#C3D73A", salmon: "#FF8A73", amar: "#F7C531", lila: "#B9A7F2", cielo: "#9CC3F0" };
   const SALT = "cartas:";
-  const START = "2026-12-21", DAYS = 15, GIFT_CHAPTER = 3;
-  const CHAP_COLORS = ["#FF8A73", "#9CC3F0", "#E2543B", "#C3D73A", "#F7C531", "#B9A7F2", "#FFB38A", "#8FD3B6", "#F7A8C8", "#A9C8FF", "#FF6FA3", "#D7E86A", "#FFD98A", "#9EE6E0", "#C9B3FF"];
-  const CHAP_DOODLES = ["moon", "star", "cake", "cup", "tree", "flower", "leaf", "heart", "sun", "bell", "fire", "gift", "star", "flower", "heart"];
+  const START = "2026-12-20", DAYS = 16, GIFT_CHAPTER = 4;
+  const CHAP_COLORS = ["#FFB3D9", "#FF8A73", "#9CC3F0", "#E2543B", "#C3D73A", "#F7C531", "#B9A7F2", "#FFB38A", "#8FD3B6", "#F7A8C8", "#A9C8FF", "#FF6FA3", "#D7E86A", "#FFD98A", "#9EE6E0", "#C9B3FF"];
+  const CHAP_DOODLES = ["env", "moon", "star", "cake", "cup", "tree", "flower", "leaf", "heart", "sun", "bell", "fire", "gift", "star", "flower", "heart"];
   const SPECIAL = {
-    3:  { text: "Feliz cumpleaños mi niña hermosa" },
-    5:  { text: "Hoy, en el cumpleaños de Cristo Rey, celebro haberte conocido y le doy gracias a Él.", long: true },
-    11: { text: "¡Feliz año nuevo! Que no te falten los becerros. Te mando muchos a distancia." }
+    4:  { text: "Feliz cumpleaños mi niña hermosa" },
+    6:  { text: "Hoy, en el cumpleaños de Cristo Rey, celebro haberte conocido y le doy gracias a Él.", long: true },
+    12: { text: "¡Feliz año nuevo! Que no te falten los becerros. Te mando muchos a distancia." }
   };
   // Crossword: only which cells exist and a hash of each answer, never the answers themselves.
   const ROWS = 10, COLS = 18;
@@ -773,8 +773,8 @@
   function renderMenu() {
     const last = latest(), poems = DATA.poems.length, photos = DATA.photos.length || DATA.demoPhotos || 0;
     const MENU = [
-      { go: last ? "capitulo-" + last : "capitulos", t: "Ver la carta de hoy", s: last ? short(last) : "21 dic", color: "salmon", pv: "env", chip: "Reproducir", pt: last ? long(last) : "Se abre el 21 de diciembre", pn: last ? "capítulo " + last + " de " + DAYS : "capítulo 1" },
-      { go: "capitulos", t: "Capítulos", s: "21 dic — 4 ene", color: "amar", pv: "cards", chip: "Escenas", pt: DAYS + " capítulos", pn: openCount() + " abiertos" },
+      { go: last ? "capitulo-" + last : "capitulos", t: "Ver la carta de hoy", s: last ? short(last) : "20 dic", color: "salmon", pv: "env", chip: "Reproducir", pt: last ? long(last) : "Se abre el 20 de diciembre", pn: last ? "capítulo " + last + " de " + DAYS : "capítulo 1" },
+      { go: "capitulos", t: "Capítulos", s: "20 dic — 4 ene", color: "amar", pv: "cards", chip: "Escenas", pt: DAYS + " capítulos", pn: openCount() + " abiertos" },
       { go: "crucigrama", t: "Crucigrama", s: WORDS.length + " palabras", color: "cielo", pv: "grid", chip: "Juego", pt: "El crucigrama", pn: "consulta a Tomás para obtener pistas" },
       { grp: "extras" },
       { go: "poemas", t: "Poemas", s: poems ? String(poems) : "pronto", color: "lila", pv: "mic", chip: "Extras", pt: poems ? poems + (poems === 1 ? " poema" : " poemas") : "Poemas", pn: poems ? "el archivo" : "pronto" },

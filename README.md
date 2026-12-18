@@ -1,6 +1,6 @@
 # El rincón de Elyana
 
-Un regalo: un sitio con forma de menú de DVD, con una carta de audio por día del 21 de diciembre al 4 de enero, un crucigrama, poemas y fotos.
+Un regalo: un sitio con forma de menú de DVD, con una carta de audio por día del 20 de diciembre al 4 de enero, un crucigrama, poemas y fotos.
 
 - `public/index.html`: el sitio. Empieza con el logo de DVD rebotando, pide la palabra (SLOWPOKE, la 1 horizontal del crucigrama) y abre el menú.
 - `public/admin/`: el panel para subir audios, poemas, fotos y el regalo del 23. Lleva contraseña.
@@ -45,6 +45,6 @@ Si abres `public/index.html` directo, sin servidor, entra en modo de vista previ
 
 ## Cambiar cosas del sitio
 
-- Mensajes de los días especiales (23, 25 y 31): `SPECIAL` en `public/index.html`.
+- Mensajes de los días especiales (23, 25 y 31, capítulos 4, 6 y 12): `SPECIAL` en `public/index.html`.
 - Colores y dibujos de cada capítulo: `CHAP_COLORS` y `CHAP_DOODLES`.
 - Pistas del crucigrama: `CLUE_TEXT` (por ejemplo `CLUE_TEXT["h1"] = "…"`), y en `scripts/crucigrama/build.py` para el PDF.
